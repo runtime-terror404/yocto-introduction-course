@@ -8,17 +8,18 @@
 
 ## Commands Used
 ```bash
-export PATH="/home/divine/toolchains/aarch64--glibc--stable-2026.08-1/bin:$PATH"
-export CROSS_COMPILE=aarch64-linux-
+# Add the AArch64 toolchain bin directory to PATH if not already set:
+# export PATH="/path/to/aarch64-toolchain/bin:$PATH"
+export CROSS_COMPILE="${CROSS_COMPILE:-aarch64-linux-}"
 
 make clean
 make
 
 file hello libmessage.so
-aarch64-linux-readelf -d hello | grep -E 'NEEDED|RPATH|RUNPATH'
-aarch64-linux-readelf -d libmessage.so | grep -E 'NEEDED|SONAME'
-aarch64-linux-readelf --dyn-syms hello | grep -E 'print_message|puts|printf'
-aarch64-linux-readelf --dyn-syms libmessage.so | grep -E 'print_message|puts|printf'
+"${CROSS_COMPILE}readelf" -d hello | grep -E 'NEEDED|RPATH|RUNPATH'
+"${CROSS_COMPILE}readelf" -d libmessage.so | grep -E 'NEEDED|SONAME'
+"${CROSS_COMPILE}readelf" --dyn-syms hello | grep -E 'print_message|puts|printf'
+"${CROSS_COMPILE}readelf" --dyn-syms libmessage.so | grep -E 'print_message|puts|printf'
 ```
 
 ## Architecture Check (`file`)
@@ -52,10 +53,6 @@ Symbols:
 ```
 `hello` expects `print_message` from `libmessage.so`. `libmessage.so` exports `print_message` and calls `puts` from `libc.so.6` (GCC optimized `printf` with a plain string and `\n` into `puts`).
 
-## Design Choices
-- **Why `-fPIC`:** Shared libraries can be loaded at different memory addresses in each process, so the code needs to use relative addressing instead of hardcoded addresses.
-- **Why host build != host run:** The cross-compiler runs on x86_64 but outputs AArch64 instructions linked against the AArch64 loader (`/lib/ld-linux-aarch64.so.1`). The x86_64 host cannot run it natively.
-- **Why `$ORIGIN` over `LD_LIBRARY_PATH`:** Setting `-Wl,-rpath,'$ORIGIN'` tells the loader to look for `libmessage.so` in the same folder as `hello`, so it runs without needing `LD_LIBRARY_PATH` set every time.
 
 ## Issues Faced
 - Running `./hello` directly on the host gave `aarch64-binfmt-P: Could not open '/lib/ld-linux-aarch64.so.1'` instead of an exec format error because `binfmt_misc` handed it to QEMU without the Bootlin sysroot.
