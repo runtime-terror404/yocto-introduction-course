@@ -1,0 +1,72 @@
+
+
+U-Boot 2026.10 (Dec 13 2026 - 22:50:24 +0530)
+
+DRAM:  960 MiB
+RPI 4 Model B (0xb03115)
+Core:  174 devices, 15 uclasses, devicetree: board
+MMC:   mmc@7e300000: 0, mmc@7e340000: 1
+Loading Environment from FAT...Card did not respond to voltage select! : -110
+** Bad device specification mmc 0 **
+In:    serial,usbkbd
+Out:   serial,vidconsole
+Err:   serial,vidconsole
+Net:   No ethernet found.
+[?25h
+starting USB...
+USB DWC2
+Bus usb@7e980000: 1 USB Device(s) found
+       scanning usb for storage devices... 0 Storage Device(s) found
+[2KHit any key to stop autoboot: 2[2KHit any key to stop autoboot: 1[2KHit any key to stop autoboot: 0
+7[r[999;999H[6n8Card did not respond to voltage select! : -110
+Card did not respond to voltage select! : -110
+Cannot persist EFI variables without system partition
+Missing RNG device for EFI_RNG_PROTOCOL
+Card did not respond to voltage select! : -110
+Card did not respond to voltage select! : -110
+Card did not respond to voltage select! : -110
+Card did not respond to voltage select! : -110
+Card did not respond to voltage select! : -110
+Card did not respond to voltage select! : -110
+Card did not respond to voltage select! : -110
+Card did not respond to voltage select! : -110
+U-Boot> ver r rsion
+U-Boot 2026.10 (Dec 13 2026 - 22:50:24 +0530)
+
+aarch64-linux-gcc.br_real (toolchains.bootlin.com 2026.08-1) 15.3.0
+GNU ld (GNU Binutils) 2.45.1
+U-Boot> bdinfo
+boot_params = 0x0000000000000100
+DRAM bank   = 0x0000000000000000
+-> start    = 0x0000000000000000
+-> size     = 0x000000003c000000
+flashstart  = 0x0000000000000000
+flashsize   = 0x0000000000000000
+flashoffset = 0x0000000000000000
+baudrate    = 115200 bps
+relocaddr   = 0x000000003bf15000
+reloc off   = 0x000000003bf15000
+Build       = 64-bit
+current eth = unknown
+eth-1addr   = (not set)
+IP addr     = <NULL>
+fdt_blob    = 0x000000003baf7ff0
+Video       = hdmi@7ef00700 active
+FB base     = 0x000000003c100000
+FB size     = 640x480x32
+lmb_dump_all:
+ memory.count = 0x1
+ memory[0]	[0x0-0x3bffffff], 0x3c000000 bytes, flags: none
+ reserved.count = 0x5
+ reserved[0]	[0x0-0xfff], 0x1000 bytes, flags: no-overwrite
+ reserved[1]	[0x3a800000-0x3a800fff], 0x1000 bytes, flags: no-notify, no-overwrite
+ reserved[2]	[0x3aacc000-0x3aaccfff], 0x1000 bytes, flags: no-notify, no-overwrite
+ reserved[3]	[0x3aace000-0x3aaf6fff], 0x29000 bytes, flags: no-notify, no-overwrite
+ reserved[4]	[0x3aaf7fe0-0x3bffffff], 0x1508020 bytes, flags: no-overwrite
+devicetree  = board
+arch_number = 0x0000000000000000
+TLB addr    = 0x000000003bff0000
+irq_sp      = 0x000000003baf7fe0
+sp start    = 0x000000003baf7fe0
+Early malloc usage: c60 / 2000
+U-Boot> 
